@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .hero-cyber{min-height:100vh}
+    .cursor{animation:blink 1s step-end infinite;color:var(--cyan)}
+    .scene-wrapper{padding:2rem 1.5rem 0}
+  </style>
+</head>
+<body>
+<%- include('partials/nav') %>
+<main>
+  <section class="hero-cyber">
+    <canvas id="matrixBg"></canvas>
+
+    <div class="scene-wrapper">
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  HACKER 2D SCENE — SVG                              ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <svg class="hacker-svg" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Clip paths for monitor screens -->
+          <clipPath id="cs1"><rect x="46" y="108" width="146" height="106"/></clipPath>
+          <clipPath id="cs2"><rect x="236" y="92" width="202" height="120"/></clipPath>
+          <clipPath id="cs3"><rect x="460" y="110" width="134" height="102"/></clipPath>
+          <!-- Scanline pattern -->
+          <pattern id="scan" x="0" y="0" width="700" height="4" patternUnits="userSpaceOnUse">
+            <rect width="700" height="1" y="1" fill="#ffffff" opacity=".025"/>
+          </pattern>
+          <!-- Glow filter -->
+          <filter id="gf" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="gf2" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- ── BACKGROUND ─────────────────────────────── -->
+        <rect width="700" height="420" fill="#050810"/>
+        <rect width="700" height="320" fill="#070c14"/>
+        <!-- Wall grid lines -->
+        <line x1="0" y1="55" x2="700" y2="55" stroke="#0d1520" stroke-width="1"/>
+        <line x1="0" y1="80" x2="700" y2="80" stroke="#0d1520" stroke-width=".5" opacity=".5"/>
+        <line x1="120" y1="0" x2="120" y2="310" stroke="#0d1520" stroke-width=".5" opacity=".3"/>
+        <line x1="580" y1="0" x2="580" y2="310" stroke="#0d1520" stroke-width=".5" opacity=".3"/>
+
+        <!-- ── WALL DECORATIONS ──────────────────────── -->
+        <!-- Left panel: SYSTEM STATUS -->
+        <rect x="14" y="25" width="68" height="88" rx="3" fill="#0a1020" stroke="#00ff41" stroke-width="1" opacity=".7"/>
+        <text x="48" y="44" text-anchor="middle" fill="#00ff41" font-family="monospace" font-size="6" opacity=".7">SYSTEM</text>
+        <text x="48" y="54" text-anchor="middle" fill="#00ff41" font-family="monospace" font-size="6" opacity=".7">STATUS</text>
+        <text x="48" y="68" text-anchor="middle" fill="#00ff41" font-family="monospace" font-size="7" class="s-blink">● ONLINE</text>
+        <text x="48" y="82" text-anchor="middle" fill="#ff3366" font-family="monospace" font-size="6" class="s-blink">⚠ BREACH</text>
+        <text x="48" y="92" text-anchor="middle" fill="#ff3366" font-family="monospace" font-size="6" class="s-blink">ACTIVE</text>
+
+        <!-- Right panel: CAMERA -->
+        <rect x="620" y="20" width="62" height="40" rx="3" fill="#0a1020" stroke="#bf5fff" stroke-width="1" opacity=".7"/>
+        <text x="651" y="34" text-anchor="middle" fill="#bf5fff" font-family="monospace" font-size="5.5">CAM-01</text>
+        <text x="651" y="48" text-anchor="middle" fill="#bf5fff" font-family="monospace" font-size="6" class="cam-blink">● REC</text>
+
+        <!-- Hanging cables -->
+        <path d="M200,0 Q196,70 200,130" stroke="#1a2a3e" stroke-width="1.5" fill="none" opacity=".5"/>
+        <path d="M500,0 Q496,65 500,125" stroke="#1a2a3e" stroke-width="1.5" fill="none" opacity=".5"/>
+
+        <!-- ── MONITOR 1 — LEFT (green) ──────────────── -->
+        <rect x="42" y="104" width="154" height="114" rx="5" fill="#0d1117"/>
+        <rect x="46" y="108" width="146" height="106" rx="3" fill="#001400"/>
+        <!-- Screen content: scrolling code -->
+        <g clip-path="url(#cs1)">
+          <g class="code-scroll">
+            <text x="50" y="120" fill="#00ff41" font-family="monospace" font-size="6.5">$ nmap -sV 10.0.0.1</text>
+            <text x="50" y="131" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".8">PORT  STATE  SERVICE</text>
+            <text x="50" y="142" fill="#00ff41" font-family="monospace" font-size="6.5">22/tcp  open  ssh</text>
+            <text x="50" y="153" fill="#00ff41" font-family="monospace" font-size="6.5">80/tcp  open  http</text>
+            <text x="50" y="164" fill="#ff3366" font-family="monospace" font-size="6.5">443/tcp VULN!</text>
+            <text x="50" y="175" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".7">exploit CVE-2024</text>
+            <text x="50" y="186" fill="#00ff41" font-family="monospace" font-size="6.5" class="s-blink">SHELL: ██████ 78%</text>
+            <text x="50" y="197" fill="#00aa22" font-family="monospace" font-size="6.5" opacity=".6">0xDEAD 0xBEEF</text>
+            <text x="50" y="208" fill="#00ff41" font-family="monospace" font-size="6.5">ACCESS GRANTED ✓</text>
+            <text x="50" y="219" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".8">pivot 192.168.0.0</text>
+            <text x="50" y="230" fill="#00ff41" font-family="monospace" font-size="6.5">priv_esc running...</text>
+            <!-- duplicate for loop -->
+            <text x="50" y="248" fill="#00ff41" font-family="monospace" font-size="6.5">$ nmap -sV 10.0.0.1</text>
+            <text x="50" y="259" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".8">PORT  STATE  SERVICE</text>
+            <text x="50" y="270" fill="#00ff41" font-family="monospace" font-size="6.5">22/tcp  open  ssh</text>
+            <text x="50" y="281" fill="#00ff41" font-family="monospace" font-size="6.5">80/tcp  open  http</text>
+            <text x="50" y="292" fill="#ff3366" font-family="monospace" font-size="6.5">443/tcp VULN!</text>
+            <text x="50" y="303" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".7">exploit CVE-2024</text>
+            <text x="50" y="314" fill="#00ff41" font-family="monospace" font-size="6.5">SHELL: ██████ 78%</text>
+            <text x="50" y="325" fill="#00aa22" font-family="monospace" font-size="6.5" opacity=".6">0xDEAD 0xBEEF</text>
+            <text x="50" y="336" fill="#00ff41" font-family="monospace" font-size="6.5">ACCESS GRANTED ✓</text>
+            <text x="50" y="347" fill="#00cc33" font-family="monospace" font-size="6.5" opacity=".8">pivot 192.168.0.0</text>
+            <text x="50" y="358" fill="#00ff41" font-family="monospace" font-size="6.5">priv_esc running...</text>
+          </g>
+        </g>
+        <!-- Monitor 1 neon frame -->
+        <rect x="42" y="104" width="154" height="114" rx="5" fill="none" stroke="#00ff41" stroke-width="1.5" class="neon-g"/>
+        <!-- Stand -->
+        <rect x="111" y="218" width="16" height="20" fill="#0a0f1a"/>
+        <rect x="97" y="236" width="44" height="5" rx="2" fill="#0a0f1a"/>
+
+        <!-- ── MONITOR 2 — CENTER (cyan) ─────────────── -->
+        <rect x="232" y="88" width="210" height="128" rx="5" fill="#0d1117"/>
+        <rect x="236" y="92" width="202" height="120" rx="3" fill="#000c1a"/>
+        <!-- Screen: world map / breach monitor -->
+        <g clip-path="url(#cs2)">
+          <!-- grid -->
+          <line x1="236" y1="112" x2="438" y2="112" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="236" y1="132" x2="438" y2="132" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="236" y1="152" x2="438" y2="152" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="236" y1="172" x2="438" y2="172" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="236" y1="192" x2="438" y2="192" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="275" y1="92" x2="275" y2="212" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="315" y1="92" x2="315" y2="212" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="355" y1="92" x2="355" y2="212" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <line x1="395" y1="92" x2="395" y2="212" stroke="#00d4ff" stroke-width=".4" opacity=".2"/>
+          <!-- Header -->
+          <text x="240" y="103" fill="#00d4ff" font-family="monospace" font-size="7">GLOBAL_BREACH_MONITOR v2.1</text>
+          <!-- Target dots -->
+          <circle cx="285" cy="138" r="5" fill="#ff3366" class="tgt"/>
+          <circle cx="355" cy="148" r="5" fill="#ff3366" class="tgt" style="animation-delay:.4s"/>
+          <circle cx="400" cy="128" r="4" fill="#ffaa00" class="tgt" style="animation-delay:.8s"/>
+          <circle cx="310" cy="165" r="4" fill="#ff3366" class="tgt" style="animation-delay:.2s"/>
+          <circle cx="370" cy="115" r="3" fill="#00ff41" class="tgt" style="animation-delay:1.1s"/>
+          <!-- Connection lines -->
+          <line x1="285" y1="138" x2="355" y2="148" stroke="#ff3366" stroke-width=".7" opacity=".4" stroke-dasharray="3,3"/>
+          <line x1="355" y1="148" x2="400" y2="128" stroke="#ff3366" stroke-width=".7" opacity=".4" stroke-dasharray="3,3"/>
+          <line x1="310" y1="165" x2="370" y2="115" stroke="#00ff41" stroke-width=".7" opacity=".3" stroke-dasharray="3,3"/>
+          <!-- Scan sweep line -->
+          <rect class="scan-sweep-rect" x="236" y="92" width="2" height="120" fill="#00d4ff" opacity=".5">
+            <animateTransform attributeName="transform" type="translate" from="0,0" to="202,0" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".6;.6;0" keyTimes="0;.85;1" dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <!-- Bottom status bar -->
+          <rect x="236" y="198" width="202" height="14" fill="#00061a"/>
+          <text x="240" y="208" fill="#00d4ff" font-family="monospace" font-size="6">TARGET: CORP_SRV_A  BREACH: 73%</text>
+          <!-- mini progress -->
+          <rect x="396" y="200" width="38" height="10" rx="1" fill="#001a2a"/>
+          <rect class="breach-fill" x="396" y="200" width="0" height="10" rx="1" fill="#00d4ff" opacity=".7"/>
+        </g>
+        <!-- Monitor 2 neon frame -->
+        <rect x="232" y="88" width="210" height="128" rx="5" fill="none" stroke="#00d4ff" stroke-width="2" class="neon-c"/>
+        <!-- Stand -->
+        <rect x="329" y="216" width="18" height="22" fill="#0a0f1a"/>
+        <rect x="313" y="236" width="50" height="5" rx="2" fill="#0a0f1a"/>
+
+        <!-- ── MONITOR 3 — RIGHT (purple) ────────────── -->
+        <rect x="456" y="106" width="142" height="110" rx="5" fill="#0d1117"/>
+        <rect x="460" y="110" width="134" height="102" rx="3" fill="#0d0018"/>
+        <!-- Screen: logs -->
+        <g clip-path="url(#cs3)">
+          <g class="log-scroll">
+            <text x="464" y="122" fill="#bf5fff" font-family="monospace" font-size="6">[ALERT] IDS BYPASS OK</text>
+            <text x="464" y="133" fill="#8844bb" font-family="monospace" font-size="6">[LOG] auth.log dumped</text>
+            <text x="464" y="144" fill="#bf5fff" font-family="monospace" font-size="6">[ALERT] KEYLOG ACTIVE</text>
+            <text x="464" y="155" fill="#8844bb" font-family="monospace" font-size="6">[LOG] 47 packets sent</text>
+            <text x="464" y="166" fill="#ff3366" font-family="monospace" font-size="6" class="s-blink">[!] TRACE DETECTED</text>
+            <text x="464" y="177" fill="#bf5fff" font-family="monospace" font-size="6">[LOG] VPN_REROUTE x3</text>
+            <text x="464" y="188" fill="#8844bb" font-family="monospace" font-size="6">[LOG] TOR hops: 7</text>
+            <text x="464" y="199" fill="#00ff41" font-family="monospace" font-size="6">[STATUS] CLEAN ✓</text>
+            <text x="464" y="210" fill="#bf5fff" font-family="monospace" font-size="6">[LOG] exfil 2.4GB</text>
+            <!-- duplicate -->
+            <text x="464" y="228" fill="#bf5fff" font-family="monospace" font-size="6">[ALERT] IDS BYPASS OK</text>
+            <text x="464" y="239" fill="#8844bb" font-family="monospace" font-size="6">[LOG] auth.log dumped</text>
+            <text x="464" y="250" fill="#bf5fff" font-family="monospace" font-size="6">[ALERT] KEYLOG ACTIVE</text>
+            <text x="464" y="261" fill="#8844bb" font-family="monospace" font-size="6">[LOG] 47 packets sent</text>
+            <text x="464" y="272" fill="#ff3366" font-family="monospace" font-size="6">[!] TRACE DETECTED</text>
+            <text x="464" y="283" fill="#bf5fff" font-family="monospace" font-size="6">[LOG] VPN_REROUTE x3</text>
+            <text x="464" y="294" fill="#8844bb" font-family="monospace" font-size="6">[LOG] TOR hops: 7</text>
+            <text x="464" y="305" fill="#00ff41" font-family="monospace" font-size="6">[STATUS] CLEAN ✓</text>
+            <text x="464" y="316" fill="#bf5fff" font-family="monospace" font-size="6">[LOG] exfil 2.4GB</text>
+          </g>
+        </g>
+        <!-- Monitor 3 neon frame -->
+        <rect x="456" y="106" width="142" height="110" rx="5" fill="none" stroke="#bf5fff" stroke-width="1.5" class="neon-p"/>
+        <!-- Stand -->
+        <rect x="519" y="216" width="16" height="22" fill="#0a0f1a"/>
+        <rect x="505" y="236" width="44" height="5" rx="2" fill="#0a0f1a"/>
+
+        <!-- ── DESK ────────────────────────────────── -->
+        <rect x="16" y="295" width="668" height="22" rx="4" fill="#0f1520"/>
+        <rect x="16" y="295" width="668" height="4" fill="#1a2a3e" opacity=".8"/>
+        <rect x="16" y="317" width="668" height="7" fill="#08101a"/>
+        <!-- Desk legs -->
+        <rect x="40" y="324" width="10" height="50" fill="#080d14"/>
+        <rect x="650" y="324" width="10" height="50" fill="#080d14"/>
+        <!-- Coffee cup -->
+        <rect x="586" y="278" width="18" height="19" rx="3" fill="#0d1117" stroke="#00d4ff" stroke-width=".8" opacity=".7"/>
+        <path d="M604,283 Q610,287 604,291" stroke="#00d4ff" stroke-width=".8" fill="none" opacity=".5"/>
+        <text x="595" y="291" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="7" opacity=".6">☕</text>
+
+        <!-- ── KEYBOARD ────────────────────────────── -->
+        <rect x="210" y="297" width="196" height="13" rx="3" fill="#0c1420"/>
+        <rect x="212" y="299" width="192" height="9" rx="2" fill="#080e18"/>
+        <!-- Keys row 1 -->
+        <rect x="215" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="224" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="233" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="242" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="251" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="260" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="269" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="278" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="287" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="296" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="305" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="314" y="300" width="7" height="5" rx="1" fill="#00ff41" opacity=".5" class="key-lit"/>
+        <rect x="323" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="332" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="341" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="350" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="359" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="368" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="380" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <rect x="389" y="300" width="7" height="5" rx="1" fill="#111827"/>
+        <!-- Mouse -->
+        <rect x="420" y="296" width="22" height="16" rx="5" fill="#111827" stroke="#00d4ff" stroke-width=".6" opacity=".6"/>
+        <line x1="431" y1="296" x2="431" y2="312" stroke="#1a2a3e" stroke-width=".8"/>
+
+        <!-- ── HACKER CHARACTER ────────────────────── -->
+        <g id="hacker-char">
+          <!-- Chair back -->
+          <rect x="218" y="256" width="92" height="50" rx="7" fill="#0d1117" stroke="#111827" stroke-width="1"/>
+          <rect x="222" y="260" width="84" height="44" rx="5" fill="#090c14"/>
+
+          <!-- Hoodie body -->
+          <ellipse cx="264" cy="301" rx="52" ry="18" fill="#111827"/>
+          <path d="M220,280 Q220,296 222,312 L306,312 Q308,296 308,280 Q292,292 264,292 Q236,292 220,280Z" fill="#0e1520"/>
+          <!-- Hoodie center line -->
+          <line x1="264" y1="283" x2="264" y2="306" stroke="#1a2a3e" stroke-width="1.5" opacity=".7"/>
+          <!-- Hoodie pocket -->
+          <rect x="248" y="295" width="32" height="12" rx="3" fill="#0a0f1a" opacity=".7"/>
+
+          <!-- LEFT ARM (typing) -->
+          <g class="arm-l">
+            <path d="M226,287 C210,294 193,296 170,293" stroke="#111827" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <path d="M226,287 C210,294 193,296 170,293" stroke="#0e1520" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <ellipse cx="166" cy="293" rx="11" ry="7" fill="#1a1a2e"/>
+            <rect x="159" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+            <rect x="165" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+            <rect x="171" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+          </g>
+
+          <!-- RIGHT ARM (typing) -->
+          <g class="arm-r">
+            <path d="M302,287 C318,294 335,296 358,293" stroke="#111827" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <path d="M302,287 C318,294 335,296 358,293" stroke="#0e1520" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <ellipse cx="362" cy="293" rx="11" ry="7" fill="#1a1a2e"/>
+            <rect x="356" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+            <rect x="362" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+            <rect x="368" y="290" width="5" height="4" rx="1" fill="#222c3a"/>
+          </g>
+
+          <!-- Neck -->
+          <rect x="254" y="272" width="20" height="14" rx="3" fill="#111827"/>
+
+          <!-- Hood back (dark cape shape) -->
+          <path d="M228,254 Q226,220 264,216 Q302,220 300,254 L300,258 Q285,246 264,244 Q243,246 228,258Z" fill="#08090f"/>
+
+          <!-- Head -->
+          <circle cx="264" cy="258" r="28" fill="#111827"/>
+
+          <!-- Hood shadow over head top -->
+          <path d="M236,248 Q236,232 264,230 Q292,232 292,248 Q285,238 264,236 Q243,238 236,248Z" fill="#05060b"/>
+          <!-- Hood draping sides -->
+          <path d="M236,248 Q231,262 233,276 Q239,264 241,257" fill="#07080e"/>
+          <path d="M292,248 Q297,262 295,276 Q289,264 287,257" fill="#07080e"/>
+
+          <!-- Face — screen glow -->
+          <ellipse cx="264" cy="260" rx="20" ry="18" fill="#07101a" class="face-g"/>
+
+          <!-- Glasses — hacker style -->
+          <rect x="247" y="254" width="13" height="9" rx="3" fill="none" stroke="#00d4ff" stroke-width=".9" opacity=".45"/>
+          <rect x="264" y="254" width="13" height="9" rx="3" fill="none" stroke="#00d4ff" stroke-width=".9" opacity=".45"/>
+          <line x1="260" y1="258" x2="264" y2="258" stroke="#00d4ff" stroke-width=".9" opacity=".45"/>
+          <line x1="247" y1="258" x2="244" y2="260" stroke="#00d4ff" stroke-width=".9" opacity=".35"/>
+          <line x1="277" y1="258" x2="280" y2="260" stroke="#00d4ff" stroke-width=".9" opacity=".35"/>
+
+          <!-- Eyes -->
+          <ellipse cx="253" cy="258" rx="4" ry="3" fill="#00d4ff" class="eye-g" filter="url(#gf)"/>
+          <ellipse cx="275" cy="258" rx="4" ry="3" fill="#00d4ff" class="eye-g" filter="url(#gf)" style="animation-delay:.15s"/>
+
+          <!-- Subtle grin -->
+          <path d="M257,268 Q264,272 271,268" stroke="#003344" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- ── FLOATING DATA PACKETS ─────────────────── -->
+        <g class="fl-a">
+          <rect x="138" y="68" width="30" height="16" rx="2" fill="none" stroke="#00ff41" stroke-width="1"/>
+          <text x="153" y="79" text-anchor="middle" fill="#00ff41" font-family="monospace" font-size="6">PKT</text>
+        </g>
+        <g class="fl-b">
+          <rect x="502" y="55" width="34" height="16" rx="2" fill="none" stroke="#00d4ff" stroke-width="1"/>
+          <text x="519" y="66" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="6">0xFF</text>
+        </g>
+        <g class="fl-c">
+          <rect x="418" y="44" width="38" height="16" rx="2" fill="none" stroke="#bf5fff" stroke-width="1"/>
+          <text x="437" y="55" text-anchor="middle" fill="#bf5fff" font-family="monospace" font-size="6">SYN</text>
+        </g>
+        <g class="fl-d">
+          <rect x="58" y="60" width="40" height="16" rx="2" fill="none" stroke="#ff3366" stroke-width="1"/>
+          <text x="78" y="71" text-anchor="middle" fill="#ff3366" font-family="monospace" font-size="6">XPLOIT</text>
+        </g>
+
+        <!-- ── BREACH PROGRESS BAR ─────────────────── -->
+        <g transform="translate(195,362)">
+          <rect width="310" height="24" rx="4" fill="#0d1117" stroke="#00d4ff" stroke-width="1.5" opacity=".85"/>
+          <rect class="breach-fill" x="2" y="2" height="20" width="0" rx="3" fill="#00d4ff" opacity=".4"/>
+          <text x="155" y="16" text-anchor="middle" fill="#00d4ff" font-family="monospace" font-size="8" letter-spacing="2">INFILTRATING SYSTEM...</text>
+        </g>
+
+        <!-- Floor glow -->
+        <ellipse cx="264" cy="320" rx="90" ry="5" fill="#00d4ff" opacity=".025"/>
+
+        <!-- Scanlines overlay -->
+        <rect width="700" height="420" fill="url(#scan)" pointer-events="none"/>
+      </svg>
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-content">
+      <div class="cyber-badge">[ SISTEMA ACTIVO // ACCESO AUTORIZADO ]</div>
+      <h1 class="glitch" data-text="BIENVENIDO">BIENVENIDO</h1>
+      <p class="hero-sub">Seguridad · Velocidad · Precisión</p>
+      <div class="hero-btns">
+        <a href="/service" class="btn btn-neon">Ver Servicios</a>
+        <a href="/contact" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <div class="section">
+    <h2 class="cyber-title">// CAPACIDADES</h2>
+    <p class="section-sub">Lo que nos hace diferentes del resto.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon g">⚡</div>
+        <h3>Alta Velocidad</h3>
+        <p>Soluciones optimizadas con tiempos de respuesta mínimos y máxima eficiencia operativa.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon c">🛡️</div>
+        <h3>Seguridad Avanzada</h3>
+        <p>Protección de nivel empresarial con cifrado de extremo a extremo y auditoría continua.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon p">🔗</div>
+        <h3>Conectividad Total</h3>
+        <p>Integración con cualquier sistema o plataforma sin fricciones ni puntos de fallo.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 HackSite <span class="neon">// ALL SYSTEMS OPERATIONAL</span></p>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

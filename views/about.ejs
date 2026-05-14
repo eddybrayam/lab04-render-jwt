@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+<main>
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-img">
+        <!-- Mini hacker SVG avatar -->
+        <svg viewBox="0 0 200 200" width="180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="ag"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- Monitor glow bg -->
+          <rect x="30" y="60" width="140" height="90" rx="4" fill="#000c1a" stroke="#00d4ff" stroke-width="1.5" filter="url(#ag)" opacity=".8"/>
+          <rect x="33" y="63" width="134" height="84" rx="3" fill="#000810"/>
+          <!-- Code lines on screen -->
+          <text x="38" y="78" fill="#00ff41" font-family="monospace" font-size="8">$ whoami</text>
+          <text x="38" y="90" fill="#00d4ff" font-family="monospace" font-size="8">elite_hacker</text>
+          <text x="38" y="102" fill="#00ff41" font-family="monospace" font-size="8">$ ls -la /root</text>
+          <text x="38" y="114" fill="#bf5fff" font-family="monospace" font-size="8">secrets.txt ✓</text>
+          <text x="38" y="126" fill="#00ff41" font-family="monospace" font-size="8" opacity=".7">ACCESS: GRANTED_</text>
+          <!-- Monitor stand -->
+          <rect x="93" y="150" width="14" height="16" fill="#0a0f1a"/>
+          <rect x="80" y="164" width="40" height="5" rx="2" fill="#0a0f1a"/>
+          <!-- Character head -->
+          <circle cx="100" cy="42" r="20" fill="#111827"/>
+          <path d="M80,36 Q80,20 100,18 Q120,20 120,36 L120,40 Q110,33 100,32 Q90,33 80,40Z" fill="#070810"/>
+          <ellipse cx="100" cy="44" rx="13" ry="11" fill="#071018" opacity=".8"/>
+          <ellipse cx="93" cy="42" rx="3" ry="2" fill="#00d4ff" filter="url(#ag)"/>
+          <ellipse cx="107" cy="42" rx="3" ry="2" fill="#00d4ff" filter="url(#ag)"/>
+          <!-- Neon frame glow -->
+          <rect x="30" y="60" width="140" height="90" rx="4" fill="none" stroke="#00d4ff" stroke-width="1" opacity=".6"/>
+        </svg>
+      </div>
+
+      <div class="about-text">
+        <h2>// SOBRE_NOSOTROS</h2>
+        <p>Somos un equipo de expertos en tecnología y seguridad digital. Desde nuestra fundación nos hemos comprometido a brindar soluciones de vanguardia que marcan la diferencia en el mundo digital.</p>
+        <p>Trabajamos con organizaciones de todos los tamaños para transformar sus sistemas en infraestructuras robustas, eficientes y seguras.</p>
+        <div class="stat-row">
+          <div class="stat"><h3>5+</h3><p>años activos</p></div>
+          <div class="stat"><h3>120+</h3><p>proyectos</p></div>
+          <div class="stat"><h3>98%</h3><p>satisfacción</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <h2 class="cyber-title">// EQUIPO</h2>
+    <p class="section-sub">Las personas detrás del código.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon c">👨‍💻</div>
+        <h3>Carlos López</h3>
+        <p>Full Stack Developer con 8 años de experiencia. Especialista en arquitecturas escalables.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon p">👩‍🎨</div>
+        <h3>Ana García</h3>
+        <p>Diseñadora UX/UI. Crea interfaces intuitivas que equilibran estética y funcionalidad.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon g">👨‍💼</div>
+        <h3>Luis Torres</h3>
+        <p>Project Manager con enfoque en metodologías ágiles y entrega de valor continuo.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2026 HackSite <span class="neon">// ALL SYSTEMS OPERATIONAL</span></p>
+</footer>
+<script src="/main.js"></script>
+</body>
+</html>

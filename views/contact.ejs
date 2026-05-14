@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+<main>
+  <div class="section">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>// CONTACTO</h2>
+        <p>¿Tienes un proyecto en mente o alguna consulta? Completa el formulario y te respondemos en menos de 24h.</p>
+        <div class="contact-detail"><span>📍</span><span>Lima, Perú</span></div>
+        <div class="contact-detail"><span>📧</span><span>contacto@hacksite.io</span></div>
+        <div class="contact-detail"><span>📞</span><span>+51 987 654 321</span></div>
+        <div class="contact-detail"><span>🔐</span><span>Comunicación cifrada E2E</span></div>
+      </div>
+
+      <div class="form-card">
+        <% if (typeof successMessage !== "undefined") { %>
+          <div class="alert-success">✅ <%= successMessage %></div>
+        <% } %>
+        <form action="/contact" method="POST">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Describe tu proyecto o consulta..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-neon" style="width:100%">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2026 HackSite <span class="neon">// ALL SYSTEMS OPERATIONAL</span></p>
+</footer>
+<script src="/main.js"></script>
+</body>
+</html>
